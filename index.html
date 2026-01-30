@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Для самого драгоценного сокровища 💖</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+body {
+background: linear-gradient(135deg, #ffe6f2 0%, #e6f7ff 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 15px;
+overflow-x: hidden;
+-webkit-tap-highlight-color: transparent;
+-webkit-text-size-adjust: 100%;
+}
+.container {
+width: 100%;
+max-width: 100%;
+background-color: rgba(255, 255, 255, 0.98);
+border-radius: 30px;
+box-shadow: 0 20px 40px rgba(255, 105, 180, 0.15);
+overflow: hidden;
+border: 12px solid transparent;
+border-image: linear-gradient(45deg, #FF9A9E, #FAD0C4, #A5D6A7) 1;
+position: relative;
+}
+/* Мобильная оптимизация для угловых эмоджи */
+.corner-emoji {
+position: absolute;
+font-size: clamp(2rem, 8vw, 3.5rem);
+z-index: 2;
+filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.1));
+display: none;
+}
+@media (min-width: 768px) {
+.corner-emoji {
+display: block;
+}
+.corner-emoji.tl { top: -15px; left: -15px; transform: rotate(-15deg); }
+.corner-emoji.tr { top: -15px; right: -15px; transform: rotate(15deg); }
+.corner-emoji.bl { bottom: -15px; left: -15px; transform: rotate(15deg); }
+.corner-emoji.br { bottom: -15px; right: -15px; transform: rotate(-15deg); }
+}
+.header {
+background: linear-gradient(to right, #FF9A9E, #FAD0C4, #A5D6A7);
+color: white;
+text-align: center;
+padding: clamp(30px, 8vw, 50px) 20px;
+position: relative;
+overflow: hidden;
+border-bottom: 6px solid #80CBC4;
+}
+.header::before {
+content: "🦕 🦖 🦕 🦖";
+position: absolute;
+top: 10px;
+left: 0;
+width: 100%;
+font-size: clamp(1.2rem, 4vw, 1.8rem);
+opacity: 0.2;
+animation: moveEmojis 20s linear infinite;
+}
+@keyframes moveEmojis {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(100%); }
+}
+.header h1 {
+font-size: clamp(1.8rem, 6vw, 2.5rem);
+margin-bottom: clamp(15px, 4vw, 20px);
+text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+font-weight: 400;
+position: relative;
+z-index: 1;
+background: linear-gradient(45deg, #FF4081, #FF9800);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+line-height: 1.4;
+padding: 0 10px;
+}
+.header p {
+font-size: clamp(1.1rem, 4vw, 1.4rem);
+opacity: 0.95;
+font-weight: 300;
+position: relative;
+z-index: 1;
+padding: 0 10px;
+}
+.emoji-divider {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: clamp(10px, 3vw, 15px);
+margin: clamp(20px, 5vw, 30px) 0;
+font-size: clamp(2rem, 6vw, 2.5rem);
+opacity: 0.8;
+flex-wrap: wrap;
+padding: 0 10px;
+}
+.main-heart {
+font-size: clamp(2.5rem, 8vw, 3.5rem);
+color: #ff4757;
+animation: heartbeat 1.2s infinite;
+display: inline-block;
+margin: 0 clamp(8px, 2vw, 15px);
+}
+@keyframes heartbeat {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.2); }
+}
+.content {
+padding: clamp(25px, 5vw, 40px) clamp(20px, 4vw, 40px);
+position: relative;
+background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><text x="5" y="45" font-size="40" opacity="0.03">🥚</text></svg>');
+background-size: 60px;
+}
+.love-letter {
+background: linear-gradient(145deg, #fff9f9, #f0f9ff);
+border-radius: 25px;
+padding: clamp(25px, 5vw, 40px);
+margin-bottom: clamp(30px, 6vw, 50px);
+border: 5px solid #A5D6A7;
+position: relative;
+box-shadow: 0 10px 30px rgba(139, 195, 74, 0.1);
+border-left: 12px solid #FF9A9E;
+max-width: 100%;
+overflow-wrap: break-word;
+word-wrap: break-word;
+hyphens: auto;
+}
+.love-letter::before {
+content: "🦖";
+position: absolute;
+top: -25px;
+left: 50%;
+transform: translateX(-50%);
+font-size: clamp(2.5rem, 7vw, 3.5rem);
+background: white;
+padding: 0 clamp(15px, 3vw, 20px);
+z-index: 1;
+}
+.love-letter h2 {
+color: #2E7D32;
+margin-bottom: clamp(25px, 5vw, 35px);
+font-size: clamp(1.5rem, 5vw, 2rem);
+font-weight: 400;
+text-align: center;
+background: linear-gradient(45deg, #388E3C, #FF4081);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+padding-bottom: clamp(15px, 3vw, 20px);
+border-bottom: 2px solid #FF9A9E;
+line-height: 1.3;
+}
+.message-text {
+font-size: clamp(1rem, 3.8vw, 1.3rem);
+line-height: 1.7;
+color: #555;
+margin-bottom: clamp(20px, 4vw, 30px);
+text-align: left;
+max-width: 100%;
+}
+.message-text p {
+margin-bottom: clamp(15px, 3vw, 20px);
+text-align: justify;
+}
+.highlight {
+background: linear-gradient(120deg, #C8E6C9 0%, #FFE6E6 100%);
+padding: clamp(4px, 1vw, 6px) clamp(8px, 2vw, 12px);
+border-radius: 8px;
+color: #D81B60;
+font-weight: 500;
+border-left: 4px solid #FF9800;
+display: inline;
+margin: 3px 0;
+word-break: break-word;
+}
+.signature {
+text-align: right;
+font-size: clamp(1.5rem, 4vw, 2rem);
+color: #E75480;
+font-family: 'Pacifico', cursive;
+margin-top: clamp(25px, 5vw, 35px);
+padding-top: clamp(15px, 3vw, 25px);
+border-top: 2px dotted #A5D6A7;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+gap: clamp(15px, 3vw, 20px);
+flex-wrap: wrap;
+}
+.love-cards {
+display: grid;
+grid-template-columns: 1fr;
+gap: clamp(20px, 4vw, 30px);
+margin: clamp(40px, 8vw, 60px) 0;
+max-width: 100%;
+}
+@media (min-width: 768px) {
+.love-cards {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+@media (min-width: 1024px) {
+.love-cards {
+grid-template-columns: repeat(4, 1fr);
+}
+}
+.card {
+background: linear-gradient(145deg, #fff9f9, #e8f5e9);
+border-radius: 20px;
+padding: clamp(25px, 5vw, 35px) clamp(20px, 4vw, 30px);
+text-align: center;
+cursor: pointer;
+transition: all 0.3s ease;
+border: 4px solid #FFCCBC;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+position: relative;
+overflow: hidden;
+min-height: clamp(180px, 40vw, 220px);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+-webkit-tap-highlight-color: transparent;
+}
+.card::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 6px;
+background: linear-gradient(to right, #FF9A9E, #FAD0C4, #A5D6A7);
+}
+.card.closed {
+background: linear-gradient(145deg, #f5f5f5, #e0f2f1);
+border-style: dashed;
+border-color: #80CBC4;
+}
+.card.closed::after {
+content: "🥚";
+font-size: clamp(3rem, 8vw, 4rem);
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+opacity: 0.3;
+animation: eggShake 2s ease-in-out infinite;
+}
+@keyframes eggShake {
+0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+25% { transform: translate(-50%, -50%) rotate(-5deg); }
+75% { transform: translate(-50%, -50%) rotate(5deg); }
+}
+.card.open {
+background: linear-gradient(145deg, #fff9f9, #f3e5f5);
+border-color: #FF9A9E;
+transform: translateY(-5px);
+}
+.card.open::before {
+content: "🦕";
+font-size: clamp(2.5rem, 6vw, 3rem);
+position: absolute;
+top: 15px;
+right: 15px;
+opacity: 0.4;
+}
+.card h3 {
+color: #D81B60;
+margin-bottom: clamp(15px, 3vw, 20px);
+font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+font-weight: 500;
+position: relative;
+z-index: 1;
+}
+.card-content {
+display: none;
+font-size: clamp(1rem, 3vw, 1.15rem);
+color: #666;
+line-height: 1.6;
+position: relative;
+z-index: 1;
+animation: fadeIn 0.5s ease;
+text-align: left;
+width: 100%;
+}
+.card-content ul {
+padding-left: clamp(20px, 4vw, 25px);
+margin: clamp(10px, 2vw, 15px) 0;
+}
+.card-content li {
+margin-bottom: clamp(8px, 1.5vw, 10px);
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.garden-section {
+background: linear-gradient(to right, #e8f5e9, #f1f8e9);
+border-radius: 25px;
+padding: clamp(25px, 5vw, 35px);
+margin: clamp(40px, 8vw, 60px) 0;
+text-align: center;
+border: 6px solid #C8E6C9;
+position: relative;
+overflow: hidden;
+max-width: 100%;
+}
+.garden-section::before {
+content: "🌴 🦕 🌿 🦖 🍃";
+position: absolute;
+bottom: 10px;
+left: 0;
+width: 100%;
+font-size: clamp(1.2rem, 3vw, 1.6rem);
+opacity: 0.1;
+animation: movePlants 25s linear infinite;
+}
+@keyframes movePlants {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(100%); }
+}
+.garden-title {
+color: #2E7D32;
+font-size: clamp(1.4rem, 4vw, 1.8rem);
+margin-bottom: clamp(20px, 4vw, 30px);
+font-weight: 400;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: clamp(15px, 3vw, 20px);
+flex-wrap: wrap;
+}
+#gardenEmojis {
+font-size: clamp(2rem, 5vw, 2.8rem);
+min-height: clamp(80px, 20vw, 100px);
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+align-items: center;
+gap: clamp(15px, 3vw, 20px);
+padding: clamp(20px, 4vw, 30px);
+background: rgba(255, 255, 255, 0.9);
+border-radius: 20px;
+border: 4px dotted #A5D6A7;
+}
+.interactive-section {
+background: linear-gradient(to right, #fff3e0, #fbe9e7);
+padding: clamp(25px, 5vw, 35px);
+border-radius: 25px;
+margin: clamp(40px, 8vw, 60px) 0;
+text-align: center;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+border: 5px solid #FFCC80;
+position: relative;
+max-width: 100%;
+}
+.interactive-section::after {
+content: "✨ 🦖 💖 🦕 ✨";
+position: absolute;
+top: -20px;
+left: 50%;
+transform: translateX(-50%);
+font-size: clamp(1.5rem, 4vw, 1.8rem);
+background: white;
+padding: 0 clamp(15px, 3vw, 20px);
+z-index: 1;
+}
+.action-buttons {
+display: grid;
+grid-template-columns: 1fr;
+gap: clamp(15px, 3vw, 20px);
+margin-top: clamp(25px, 5vw, 35px);
+}
+@media (min-width: 768px) {
+.action-buttons {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+.action-button {
+background: linear-gradient(145deg, #FF9A9E, #FAD0C4);
+color: white;
+border: none;
+padding: clamp(18px, 4vw, 22px) clamp(20px, 4vw, 30px);
+font-size: clamp(1.1rem, 3vw, 1.25rem);
+border-radius: 20px;
+cursor: pointer;
+transition: all 0.3s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: clamp(12px, 2vw, 15px);
+font-weight: 500;
+box-shadow: 0 8px 20px rgba(255, 105, 180, 0.15);
+position: relative;
+overflow: hidden;
+min-height: clamp(60px, 12vw, 70px);
+width: 100%;
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
+}
+.action-button::before {
+content: "🦕";
+position: absolute;
+left: clamp(15px, 3vw, 20px);
+opacity: 0.3;
+font-size: clamp(1.5rem, 3vw, 1.8rem);
+}
+.action-button:active {
+transform: translateY(-3px) scale(0.98);
+}
+@media (hover: hover) {
+.action-button:hover {
+transform: translateY(-5px) scale(1.02);
+box-shadow: 0 15px 30px rgba(255, 105, 180, 0.25);
+}
+}
+.action-button.secondary {
+background: linear-gradient(145deg, #A5D6A7, #80CBC4);
+}
+.action-button.secondary::before {
+content: "🦖";
+}
+.action-button.tertiary {
+background: linear-gradient(145deg, #FFCC80, #FFB74D);
+}
+.action-button.tertiary::before {
+content: "🥚";
+}
+.action-button.quaternary {
+background: linear-gradient(145deg, #B39DDB, #9575CD);
+}
+.action-button.quaternary::before {
+content: "🌴";
+}
+.love-counter {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: linear-gradient(145deg, #FF9A9E, #FAD0C4);
+color: white;
+padding: clamp(12px, 3vw, 15px) clamp(18px, 4vw, 25px);
+border-radius: 50px;
+font-size: clamp(1rem, 2.8vw, 1.2rem);
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+z-index: 1000;
+display: flex;
+align-items: center;
+gap: clamp(10px, 2vw, 12px);
+border: 3px solid white;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+max-width: 90%;
+}
+.love-counter::after {
+content: "🦕";
+margin-left: clamp(8px, 1.5vw, 10px);
+font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+.footer {
+background: linear-gradient(to right, #FF9A9E, #FAD0C4, #A5D6A7);
+color: white;
+text-align: center;
+padding: clamp(25px, 5vw, 35px) clamp(20px, 4vw, 30px);
+font-size: clamp(1rem, 3vw, 1.2rem);
+position: relative;
+overflow: hidden;
+border-top: 8px solid #80CBC4;
+}
+.footer::before {
+content: "🦕 🦖 🦕 🦖";
+position: absolute;
+top: 15px;
+left: 0;
+width: 100%;
+font-size: clamp(1.8rem, 4vw, 2.2rem);
+opacity: 0.2;
+}
+.footer p:first-child {
+font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+margin-bottom: clamp(15px, 3vw, 20px);
+font-weight: 400;
+position: relative;
+z-index: 1;
+line-height: 1.4;
+}
+.flying-emoji {
+position: fixed;
+pointer-events: none;
+z-index: 999;
+font-size: clamp(25px, 6vw, 35px);
+animation: fly 25s linear infinite;
+opacity: 0.5;
+filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+display: none;
+}
+@keyframes fly {
+0% { transform: translateX(-100px) translateY(100vh) rotate(0deg); }
+100% { transform: translateX(calc(100vw + 100px)) translateY(-100px) rotate(360deg); }
+}
+@media (min-width: 768px) {
+.flying-emoji {
+display: block;
+}
+}
+.mobile-modal {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(0, 0, 0, 0.7);
+z-index: 10000;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+animation: fadeIn 0.3s ease;
+}
+.modal-content {
+background: white;
+border-radius: 25px;
+padding: 30px;
+max-width: 500px;
+width: 100%;
+max-height: 80vh;
+overflow-y: auto;
+position: relative;
+animation: slideUp 0.4s ease;
+border: 5px solid #FF9A9E;
+}
+@keyframes slideUp {
+from { transform: translateY(50px); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+@supports (-webkit-touch-callout: none) {
+.action-button {
+-webkit-appearance: none;
+}
+.love-counter {
+-webkit-backdrop-filter: blur(10px);
+}
+}
+/* Анимации для танца */
+@keyframes dance0 {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-15px) rotate(10deg); }
+}
+@keyframes dance1 {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-10px) rotate(-10deg); }
+}
+@keyframes dance2 {
+0%, 100% { transform: translateY(0) scale(1); }
+50% { transform: translateY(-8px) scale(1.2); }
+}
+/* Анимация пульсации */
+@keyframes pulse {
+0%, 100% { transform: scale(1); opacity: 1; }
+50% { transform: scale(1.1); opacity: 0.8; }
+}
+</style>
+</head>
+<body>
+<div class="flying-emoji" style="animation-delay: 0s;">🦕</div>
+<div class="flying-emoji" style="animation-delay: 5s;">🦖</div>
+<div class="flying-emoji" style="animation-delay: 10s;">🦕</div>
+<div class="flying-emoji" style="animation-delay: 15s;">🦖</div>
+<div class="love-counter">
+<i class="fas fa-heart"></i>
+<span id="loveCount">0</span> любви
+</div>
+<div class="container">
+<div class="corner-emoji tl">🦖</div>
+<div class="corner-emoji tr">🦕</div>
+<div class="corner-emoji bl">🦕</div>
+<div class="corner-emoji br">🦖</div>
+<div class="header">
+<h1>Для самого драгоценного сокровища моей жизни <i class="fas fa-heart main-heart"></i></h1>
+<p>Каждый момент с тобой — это волшебство</p>
+<div class="emoji-divider">
+🦕 → 💖 → 🦖 → ✨
+</div>
+</div>
+<div class="content">
+<div class="love-letter">
+<h2><i class="fas fa-heart"></i> Мое самое нежное признание</h2>
+<div class="message-text">
+<p>Моя самая любимая, дорогая и единственная,</p>
+<p>Сегодня я хочу сказать тебе то, что чувствует моё сердце каждый день, каждую минуту, каждую секунду.
+<span class="highlight">Ты — самый прекрасный подарок, который только могла преподнести мне судьба.</span>
+Когда ты рядом, мир становится ярче, теплее и добрее.</p>
+<p>Твоя улыбка для меня — как первый луч солнца после долгой ночи. Она освещает всё вокруг и наполняет моё сердце теплом.
+<span class="highlight">Твои глаза — это две бездонные вселенные, в которых я готов потеряться навсегда.</span></p>
+<p>Я благодарен за каждый миг, проведённый с тобой. За твою нежность, за твою заботу, за ту безусловную любовь, которую ты даришь мне каждый день.
+Ты делаешь меня лучше, вдохновляешь на подвиги и наполняешь мою жизнь смыслом.</p>
+<p>Знай, что мое сердце принадлежит тебе полностью и безраздельно.
+<span class="highlight">Я люблю тебя больше, чем слова могут выразить, сильнее, чем можно описать, и нежнее, чем можно представить.</span></p>
+<p>Ты — моя мечта, которая сбылась. Моё счастье, которое стало реальностью. Моя любовь, которая длится вечность.</p>
+</div>
+<div class="signature">
+Навсегда твой
+<span style="font-size: clamp(2rem, 5vw, 2.5rem);">🦖</span>
+<span style="color: #FF4081; font-size: clamp(1.8rem, 4vw, 2.2rem);">💖</span>
+</div>
+</div>
+<h2 style="text-align: center; color: #2E7D32; margin: clamp(40px, 8vw, 60px) 0 clamp(30px, 6vw, 45px); font-size: clamp(1.6rem, 4.5vw, 2.2rem); font-weight: 400;">
+<span style="font-size: clamp(2.5rem, 6vw, 3rem);">🥚</span> Раскрой тайны с сюрпризами <span style="font-size: clamp(2.5rem, 6vw, 3rem);">🥚</span>
+</h2>
+<div class="love-cards">
+<div class="card closed" onclick="openCard(1)">
+<h3><i class="fas fa-heart"></i> Что я чувствую</h3>
+<div class="card-content" id="cardContent1">
+<p>Когда я смотрю на тебя, мое сердце наполняется таким теплом и нежностью, что кажется, вот-вот взорвется от счастья.
+Каждая твоя улыбка для меня — как маленькое чудо, которое делает мир прекраснее.</p>
+<p style="margin-top: clamp(15px, 3vw, 20px); color: #FF4081; font-style: italic; text-align: center;">Ты — моя самая большая радость 💕</p>
+</div>
+</div>
+<div class="card closed" onclick="openCard(2)">
+<h3><i class="fas fa-star"></i> За что я тебя люблю</h3>
+<div class="card-content" id="cardContent2">
+<ul>
+<li>За твою добрую и нежную душу</li>
+<li>За то, как ты заботишься обо мне</li>
+<li>За твою улыбку, которая светит ярче солнца</li>
+<li>За то, что ты просто есть в моей жизни</li>
+</ul>
+<p style="margin-top: clamp(15px, 3vw, 20px); text-align: center;">Каждая твоя черта — это совершенство 💖</p>
+</div>
+</div>
+<div class="card closed" onclick="openCard(3)">
+<h3><i class="fas fa-gem"></i> Моё обещание</h3>
+<div class="card-content" id="cardContent3">
+<p>Я обещаю всегда быть рядом, в радости и в печали. Обещаю беречь тебя, как самый драгоценный цветок.
+Обещаю каждое утро просыпаться с мыслью о тебе и каждую ночь засыпать с твоим именем на устах.</p>
+<p style="margin-top: clamp(15px, 3vw, 20px); font-weight: bold; text-align: center;">Ты — моя навсегда 💞</p>
+</div>
+</div>
+<div class="card closed" onclick="openCard(4)">
+<h3><i class="fas fa-rainbow"></i> Наше будущее</h3>
+<div class="card-content" id="cardContent4">
+<p>Я мечтаю о будущем, где каждое утро начинается с твоей улыбки, а каждый день наполнен нашим смехом.
+Где мы вместе создаём нашу маленькую вселенную любви, понимания и взаимной поддержки.</p>
+<p style="margin-top: clamp(15px, 3vw, 20px); text-align: center;">Вместе — навсегда 🌈✨</p>
+</div>
+</div>
+</div>
+<div class="garden-section">
+<h3 class="garden-title">
+<span style="font-size: clamp(1.8rem, 4vw, 2.2rem);">🌴</span>
+Наш сад любви
+<span style="font-size: clamp(1.8rem, 4vw, 2.2rem);">🦖</span>
+</h3>
+<div id="gardenEmojis">
+🦕 💖
+</div>
+<p style="color: #2E7D32; margin-top: clamp(20px, 4vw, 30px); font-size: clamp(1rem, 2.8vw, 1.2rem); font-weight: 500;">
+Каждое нажатие добавляет новое чудо в наш сад!
+</p>
+</div>
+<div class="interactive-section">
+<h3 style="color: #D81B60; margin-bottom: clamp(25px, 5vw, 35px); font-size: clamp(1.4rem, 3.8vw, 1.8rem); font-weight: 400;">
+<span style="font-size: clamp(1.8rem, 4vw, 2.2rem);">🎮</span> Волшебные кнопки <span style="font-size: clamp(1.8rem, 4vw, 2.2rem);">🦕</span>
+</h3>
+<div class="action-buttons">
+<button class="action-button" onclick="addEmojiToGarden()">
+<i class="fas fa-plus"></i> Добавить в сад
+</button>
+<button class="action-button secondary" onclick="sendKiss()">
+<i class="fas fa-kiss-wink-heart"></i> Отправить поцелуй
+</button>
+<button class="action-button tertiary" onclick="hatchEgg()">
+<i class="fas fa-egg"></i> Вылупить яйцо
+</button>
+<button class="action-button quaternary" onclick="createMagic()">
+<i class="fas fa-sparkles"></i> Волшебство
+</button>
+</div>
+<div class="action-buttons" style="margin-top: clamp(15px, 3vw, 20px);">
+<button class="action-button" onclick="emojiDance()">
+<i class="fas fa-music"></i> Танец эмоджи
+</button>
+<button class="action-button secondary" onclick="surprise()">
+<i class="fas fa-gift"></i> Сюрприз
+</button>
+</div>
+</div>
+</div>
+<div class="footer">
+<p>
+Создано с бесконечной любовью для самой особенной
+</p>
+<p style="position: relative; z-index: 1; margin: clamp(10px, 2vw, 15px) 0;">Ты делаешь каждый мой день светлее и прекраснее</p>
+<div style="font-size: clamp(1.8rem, 4vw, 2.2rem); margin-top: clamp(20px, 4vw, 25px); letter-spacing: clamp(10px, 2vw, 15px); position: relative; z-index: 1;">
+🦕 🦖 🦕 🦖 🦕
+</div>
+</div>
+</div>
+<audio id="heartSound" src="https://assets.mixkit.co/sfx/preview/mixkit-cute-love-heartbeat-1130.mp3" preload="auto"></audio>
+<audio id="magicSound" src="https://assets.mixkit.co/sfx/preview/mixkit-magical-sparkles-300.mp3" preload="auto"></audio>
+<audio id="emojiSound" src="https://assets.mixkit.co/sfx/preview/mixkit-magic-notification-ring-2343.mp3" preload="auto"></audio>
+<audio id="hatchSound" src="https://assets.mixkit.co/sfx/preview/mixkit-egg-cracking-2580.mp3" preload="auto"></audio>
+<script>
+let lovePoints = 0;
+let openedCards = 0;
+const emojiList = ['🦕', '🦖', '🐊', '🐢', '🥚', '🐣', '🌴', '🌿', '🍃', '🌸', '💖', '💕', '✨', '⭐', '🌈'];
+const messages = [
+"Ты — самое прекрасное, что случалось со мной! 💫",
+"Мое сердце бьется только для тебя! 💓",
+"Твоя улыбка делает мир лучше! 😊",
+"Я бесконечно благодарен за тебя в моей жизни! 🙏",
+"Каждый день с тобой — это подарок судьбы! 🎁",
+"Ты — воплощение всех моих мечтаний! 🌈",
+"Моя любовь к тебе растет с каждым днем! 📈",
+"Ты — моя вселенная! 🌌",
+"С тобой я чувствую себя самым счастливым! 🥰",
+"Ты — причина моей улыбки каждый день! 💖"
+];
+function updateLoveCounter(points) {
+lovePoints += points;
+document.getElementById('loveCount').textContent = lovePoints;
+const counter = document.querySelector('.love-counter');
+counter.style.transform = 'scale(1.1)';
+setTimeout(() => {
+counter.style.transform = 'scale(1)';
+}, 200);
+}
+function openCard(cardNumber) {
+const card = document.querySelectorAll('.card')[cardNumber - 1];
+const content = document.getElementById(`cardContent${cardNumber}`);
+if (card.classList.contains('closed')) {
+card.classList.remove('closed');
+card.classList.add('open');
+content.style.display = 'block';
+content.style.animation = 'fadeIn 0.5s ease';
+document.getElementById('hatchSound').play();
+if (navigator.vibrate) {
+navigator.vibrate(100);
+}
+updateLoveCounter(15);
+openedCards++;
+if (openedCards === 4) {
+setTimeout(() => {
+showNotification("🎉 Ура! Все тайны раскрыты! Теперь у нас целый сад любви! 💖");
+}, 800);
+}
+}
+}
+function addEmojiToGarden() {
+const garden = document.getElementById('gardenEmojis');
+const randomEmoji = emojiList[Math.floor(Math.random() * emojiList.length)];
+const newEmoji = document.createElement('span');
+newEmoji.textContent = randomEmoji;
+newEmoji.style.display = 'inline-block';
+newEmoji.style.animation = 'pulse 0.5s ease';
+garden.appendChild(newEmoji);
+document.getElementById('magicSound').play();
+updateLoveCounter(5);
+if (navigator.vibrate) {
+navigator.vibrate(50);
+}
+if (garden.children.length > 12) {
+setTimeout(() => {
+garden.innerHTML = '🦕 💖 🦖';
+showNotification("🦕 Наш сад стал слишком большим! Начинаем новую колонию! 🌿");
+}, 800);
+}
+}
+function sendKiss() {
+createFlyingEmojis(['💋', '😘', '🥰', '🦕', '🦖'], 8);
+document.getElementById('heartSound').play();
+updateLoveCounter(8);
+if (navigator.vibrate) {
+navigator.vibrate([50, 50, 100]);
+}
+showNotification("💋 Поцелуй отправлен прямо к тебе! 💘");
+}
+function hatchEgg() {
+const eggs = ['🥚', '🐣', '🦕', '🦖'];
+const randomEgg = eggs[Math.floor(Math.random() * eggs.length)];
+if (window.innerWidth < 768) {
+showEggAnimation(randomEgg);
+} else {
+const hatchDiv = document.createElement('div');
+hatchDiv.style.position = 'fixed';
+hatchDiv.style.top = '50%';
+hatchDiv.style.left = '50%';
+hatchDiv.style.transform = 'translate(-50%, -50%) scale(0)';
+hatchDiv.style.fontSize = '6rem';
+hatchDiv.style.zIndex = '10000';
+hatchDiv.style.transition = 'transform 0.4s ease';
+hatchDiv.textContent = '🥚';
+document.body.appendChild(hatchDiv);
+setTimeout(() => {
+hatchDiv.style.transform = 'translate(-50%, -50%) scale(1)';
+document.getElementById('hatchSound').play();
+}, 100);
+setTimeout(() => {
+hatchDiv.textContent = randomEgg;
+hatchDiv.style.transform = 'translate(-50%, -50%) scale(1.2)';
+updateLoveCounter(10);
+}, 500);
+setTimeout(() => {
+hatchDiv.style.transform = 'translate(-50%, -50%) scale(0)';
+setTimeout(() => hatchDiv.remove(), 400);
+}, 1200);
+}
+}
+function showEggAnimation(egg) {
+const modal = document.createElement('div');
+modal.className = 'mobile-modal';
+modal.innerHTML = `
+<div class="modal-content" style="text-align: center;">
+<div style="font-size: 5rem; margin-bottom: 20px; animation: heartbeat 0.5s infinite;">🥚</div>
+<p style="font-size: 1.2rem; color: #666; margin-bottom: 20px;">Яйцо вылупляется...</p>
+</div>
+`;
+document.body.appendChild(modal);
+document.getElementById('hatchSound').play();
+setTimeout(() => {
+modal.querySelector('.modal-content').innerHTML = `
+<div style="font-size: 6rem; margin-bottom: 20px;">${egg}</div>
+<p style="font-size: 1.3rem; color: #FF4081; margin-bottom: 25px;">Вылупилось новое чудо!</p>
+<button onclick="this.closest('.mobile-modal').remove()" style="background: #FF9A9E; color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 1.1rem; cursor: pointer; width: 100%;">Закрыть</button>
+`;
+updateLoveCounter(10);
+}, 800);
+setTimeout(() => {
+if (modal.parentElement) {
+modal.remove();
+}
+}, 3000);
+}
+function createMagic() {
+if (window.innerWidth >= 768) {
+createFlyingEmojis(['✨', '⭐', '🌟', '💫', '🌠', '🎇', '🦕', '🦖'], 15);
+}
+document.getElementById('magicSound').play();
+updateLoveCounter(12);
+if (navigator.vibrate) {
+navigator.vibrate([100, 50, 100]);
+}
+showNotification("✨ Волшебство активировано! 💫");
+}
+function emojiDance() {
+const garden = document.getElementById('gardenEmojis');
+const children = garden.children;
+for (let i = 0; i < children.length; i++) {
+const child = children[i];
+child.style.animation = 'none';
+setTimeout(() => {
+child.style.animation = `dance${i % 3} 0.4s ease ${i * 0.05}s 3`;
+}, 10);
+}
+document.getElementById('emojiSound').play();
+updateLoveCounter(7);
+if (navigator.vibrate) {
+navigator.vibrate([30, 30, 30, 30, 30]);
+}
+setTimeout(() => {
+for (let i = 0; i < children.length; i++) {
+children[i].style.animation = 'pulse 0.5s ease';
+}
+}, 1500);
+}
+function surprise() {
+const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+if (window.innerWidth < 768) {
+const modal = document.createElement('div');
+modal.className = 'mobile-modal';
+modal.innerHTML = `
+<div class="modal-content" style="text-align: center;">
+<div style="font-size: 4rem; margin-bottom: 20px;">🦖</div>
+<p style="font-size: 1.2rem; color: #555; margin-bottom: 25px; line-height: 1.5;">${randomMessage}</p>
+<button onclick="this.closest('.mobile-modal').remove()" style="background: #FF9A9E; color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 1.1rem; cursor: pointer; width: 100%;">Закрыть</button>
+</div>
+`;
+document.body.appendChild(modal);
+} else {
+const messageDiv = document.createElement('div');
+messageDiv.style.position = 'fixed';
+messageDiv.style.top = '50%';
+messageDiv.style.left = '50%';
+messageDiv.style.transform = 'translate(-50%, -50%)';
+messageDiv.style.background = 'linear-gradient(145deg, #FF9A9E, #FAD0C4, #A5D6A7)';
+messageDiv.style.color = 'white';
+messageDiv.style.padding = '30px 40px';
+messageDiv.style.borderRadius = '25px';
+messageDiv.style.zIndex = '10000';
+messageDiv.style.boxShadow = '0 25px 50px rgba(0,0,0,0.25)';
+messageDiv.style.textAlign = 'center';
+messageDiv.style.fontSize = '1.4rem';
+messageDiv.style.maxWidth = '80%';
+messageDiv.style.border = '8px solid #80CBC4';
+messageDiv.style.animation = 'fadeIn 0.3s ease';
+messageDiv.innerHTML = `
+<div style="font-size: 4rem; margin-bottom: 20px;">🦖</div>
+<p>${randomMessage}</p>
+<button onclick="this.parentElement.remove()" style="margin-top: 25px; padding: 10px 30px; border-radius: 25px; border: none; background: white; color: #FF4081; font-weight: bold; cursor: pointer; font-size: 1.1rem;">Закрыть</button>
+`;
+document.body.appendChild(messageDiv);
+}
+document.getElementById('emojiSound').play();
+updateLoveCounter(20);
+if (navigator.vibrate) {
+navigator.vibrate(200);
+}
+}
+function createFlyingEmojis(emojis, count) {
+if (window.innerWidth < 768) return;
+for (let i = 0; i < count; i++) {
+setTimeout(() => {
+const emoji = document.createElement('div');
+emoji.classList.add('flying-emoji');
+emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+emoji.style.left = Math.random() * 100 + 'vw';
+emoji.style.top = Math.random() * 100 + 'vh';
+emoji.style.fontSize = (Math.random() * 30 + 25) + 'px';
+emoji.style.animationDuration = (Math.random() * 15 + 15) + 's';
+emoji.style.opacity = Math.random() * 0.5 + 0.3;
+emoji.style.animationDelay = Math.random() * 3 + 's';
+document.body.appendChild(emoji);
+setTimeout(() => {
+if (emoji.parentElement) {
+emoji.remove();
+}
+}, 30000);
+}, i * 100);
+}
+}
+function showNotification(text) {
+const notification = document.createElement('div');
+notification.textContent = text;
+notification.style.position = 'fixed';
+notification.style.bottom = '80px';
+notification.style.left = '50%';
+notification.style.transform = 'translateX(-50%)';
+notification.style.background = 'linear-gradient(145deg, #FF9A9E, #FAD0C4)';
+notification.style.color = 'white';
+notification.style.padding = '15px 25px';
+notification.style.borderRadius = '50px';
+notification.style.zIndex = '10000';
+notification.style.boxShadow = '0 15px 35px rgba(0,0,0,0.2)';
+notification.style.fontSize = window.innerWidth < 768 ? '1rem' : '1.2rem';
+notification.style.animation = 'fadeIn 0.3s ease';
+notification.style.border = '3px solid white';
+notification.style.textAlign = 'center';
+notification.style.maxWidth = '90%';
+notification.style.wordWrap = 'break-word';
+document.body.appendChild(notification);
+setTimeout(() => {
+notification.style.opacity = '0';
+notification.style.transform = 'translateX(-50%) translateY(20px)';
+setTimeout(() => {
+if (notification.parentElement) {
+notification.remove();
+}
+}, 300);
+}, 3000);
+}
+window.onload = function() {
+updateLoveCounter(1);
+setTimeout(() => {
+showNotification("💖 Добро пожаловать в наш сад любви! 💖");
+}, 800);
+setInterval(() => {
+if (lovePoints < 1000) {
+updateLoveCounter(1);
+}
+}, 30000);
+if (window.innerWidth >= 768) {
+createFlyingEmojis(['🦕', '🦖', '🥚', '🌴'], 6);
+}
+setTimeout(() => {
+addEmojiToGarden();
+addEmojiToGarden();
+}, 500);
+};
+window.addEventListener('orientationchange', function() {
+setTimeout(() => {
+window.scrollTo(0, 0);
+}, 100);
+});
+</script>
+</body>
+</html>
